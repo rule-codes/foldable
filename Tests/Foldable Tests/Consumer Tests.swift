@@ -1,4 +1,4 @@
-import Foldable_Macro
+import Foldable
 import Testing
 
 @Foldable
