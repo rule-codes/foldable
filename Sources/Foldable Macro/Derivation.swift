@@ -1,6 +1,6 @@
+import Algebra_Shape_Macro_Support
 public import SwiftSyntax
 import SwiftSyntaxBuilder
-import Algebra_Shape_Macro_Support
 
 public enum Derivation {}
 
@@ -47,7 +47,7 @@ extension Derivation {
     }
     private static func shape(of structure: StructDeclSyntax) throws(Algebra.Shape.Failure) -> Algebra.Shape.Syntax.Product {
         do {
-            return try Algebra.Shape.Syntax.Product.init(structure, arity: Cardinal(1), memberwise: .waived)
+            return try Algebra.Shape.Syntax.Product(structure, arity: Cardinal.one, memberwise: .waived)
         } catch {
             throw Algebra.Shape.Failure(String(describing: error))
         }
