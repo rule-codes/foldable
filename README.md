@@ -1,6 +1,6 @@
 # foldable
 
-Use this package when you need to reduce every value of a generic struct's or enum's type parameter to one result, without writing the traversal by hand. Attach `@Foldable` to the declaration and it generates `fold` and `foldMap`. To transform the elements and rebuild the value, use swift-functor instead. To fold a recursive structure layer by layer, use swift-catamorphism.
+Use this package when you need to reduce every value of a generic struct's or enum's type parameter to one result, without writing the traversal by hand. Attach `@Foldable` to the declaration and it generates `fold` and `foldMap`. To transform the elements and rebuild the value, use functor instead. To fold a recursive structure layer by layer, use swift-catamorphism.
 
 ## Laws
 
