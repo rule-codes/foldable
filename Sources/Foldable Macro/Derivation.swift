@@ -1,4 +1,4 @@
-import Algebra_Shape_Macro_Support
+import Algebra_Shape_Syntax
 public import SwiftSyntax
 import SwiftSyntaxBuilder
 
