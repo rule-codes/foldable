@@ -4,6 +4,13 @@ Use this package when you need to reduce every value of a generic struct's or en
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/foldable", branch: "main")`
+- `.product(name: "Foldable", package: "foldable")`
+
 ## Products
 
 - `Foldable` (library)
