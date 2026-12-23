@@ -70,9 +70,9 @@ private enum Constants<Element> {
 }
 
 @Foldable
-private struct Qualified<Element> {
-    var a: Swift.Optional<Element>
-    var b: Swift.Array<Element>
+private struct Mixed<Element> {
+    var a: Element?
+    var b: [Element]
     var c: (Int, [String: Int], Element)
 }
 
@@ -108,7 +108,7 @@ struct `Repair Tests` {
     }
 
     @Test
-    func `qualified optional and array are folded`() {
-        #expect(Qualified(a: "A", b: ["B"], c: (1, [:], "C")).fold("", +) == "ABC")
+    func `an optional, an array and a tuple are folded`() {
+        #expect(Mixed(a: "A", b: ["B"], c: (1, [:], "C")).fold("", +) == "ABC")
     }
 }

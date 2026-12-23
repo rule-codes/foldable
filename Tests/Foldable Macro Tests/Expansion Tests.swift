@@ -103,6 +103,17 @@ extension `Expansion Tests` {
         }
 
         @Test
+        func `a qualified generic Optional or Array of the element is folded`() throws {
+            let source = "struct B<Element> { var a: Swift.Optional<Element>; var b: Swift.Array<Element> }"
+            let statement = try #require(Parser.parse(source: source).statements.first?.item)
+            let structure = try #require(statement.as(StructDeclSyntax.self))
+            let fold = try #require(Derivation.expansion(of: structure).first).description
+
+            #expect(fold.contains("= self.a {"))
+            #expect(fold.contains("in self.b {"))
+        }
+
+        @Test
         func `an element inside another generic type of the recursion is refused`() {
             #expect(`Expansion Tests`.refused("enum E<Element> { case a(Set<E>) }"))
         }
