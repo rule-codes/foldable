@@ -8,14 +8,17 @@ extension Macro {
         of _: AttributeSyntax,
         providingMembersOf declaration: some DeclGroupSyntax,
         conformingTo _: [TypeSyntax],
-        in _: some MacroExpansionContext
+        in context: some MacroExpansionContext
     ) throws(MacroExpansionErrorMessage) -> [DeclSyntax] {
-        if let enumeration = declaration.as(EnumDeclSyntax.self) { return Derivation.expansion(of: enumeration) }
+        let enclosing = Set(context.lexicalContext.flatMap { $0.tokens(viewMode: .sourceAccurate).map(\.text) })
+        if let enumeration = declaration.as(EnumDeclSyntax.self) {
+            return Derivation.expansion(of: enumeration, avoiding: enclosing)
+        }
         guard let declaration = declaration.as(StructDeclSyntax.self) else {
             throw MacroExpansionErrorMessage(
                 "@Foldable applies to a generic struct or enum declaration."
             )
         }
-        return Derivation.expansion(of: declaration)
+        return Derivation.expansion(of: declaration, avoiding: enclosing)
     }
 }
