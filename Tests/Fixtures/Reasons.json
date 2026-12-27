@@ -1,0 +1,23 @@
+[
+  {
+    "place": "Sources/Foldable Macro/Derivation.swift expression unseen",
+    "digest": "c87ac6abce2ffc0d-a1ad371b8dfed8fe",
+    "claim": "safe",
+    "reason": "replacing(_:with:) takes every text. It is handed the text of a type that Spelled found, the name that Names chose for the recursion and the name of the declaration.",
+    "writer": 9993
+  },
+  {
+    "place": "Sources/Foldable Macro/Derivation.swift declaration unseen",
+    "digest": "9d2a3d2ba4fa27ab-7593d0872bd307c1",
+    "claim": "safe",
+    "reason": "DeclSyntax(stringLiteral:) parses every text: what is no declaration becomes a tree with errors. It is handed the text of fold or foldMap that members(access:parameter:folded:body:) writes, or the #error that failure(_:) writes.",
+    "writer": 9993
+  },
+  {
+    "place": "Sources/Foldable Macro/Macro.swift expansion unseen",
+    "digest": "c55b17d477f1be54-8c9ad489ce288a66",
+    "claim": "safe",
+    "reason": "The initializer only stores the message, and it is handed one literal text.",
+    "writer": 9993
+  }
+]

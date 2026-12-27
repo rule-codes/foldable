@@ -65,7 +65,7 @@ extension Derivation {
 
     private static func expression(of type: TypeSyntax, names: Names) throws(Algebra.Shape.Failure) -> Algebra.Shape.Syntax.Expression {
         let parameters: Set<String> = [names.parameter, names.recursion]
-        let rewritten = Recursive(names).rewrite(type).cast(TypeSyntax.self)
+        let rewritten = Recursive(names).visit(type)
         let spelled = Spelled(parameters)
         spelled.walk(rewritten)
         if let found = spelled.found {
@@ -105,25 +105,27 @@ extension Derivation {
 
     private static func members(access: String, parameter: String, folded: String, body: [String]) -> [DeclSyntax] {
         [
-            DeclSyntax(
-                stringLiteral: """
-                    \(access)func fold<\(folded)>(_ initial: \(folded), _ combine: (\(folded), \(parameter)) -> \(folded)) -> \(folded) {
-                        \(body.joined(separator: "\n"))
-                    }
-                    """
+            declaration(
+                """
+                \(access)func fold<\(folded)>(_ initial: \(folded), _ combine: (\(folded), \(parameter)) -> \(folded)) -> \(folded) {
+                    \(body.joined(separator: "\n"))
+                }
+                """
             ),
-            DeclSyntax(
-                stringLiteral: """
-                    \(access)func foldMap<\(folded)>(_ monoid: Algebra::Algebra.Monoid<\(folded)>, _ transform: (\(parameter)) -> \(folded)) -> \(folded) {
-                        fold(monoid.identity) { monoid.combining($0, transform($1)) }
-                    }
-                    """
+            declaration(
+                """
+                \(access)func foldMap<\(folded)>(_ monoid: Algebra::Algebra.Monoid<\(folded)>, _ transform: (\(parameter)) -> \(folded)) -> \(folded) {
+                    fold(monoid.identity) { monoid.combining($0, transform($1)) }
+                }
+                """
             ),
         ]
     }
 
+    private static func declaration(_ source: String) -> DeclSyntax { DeclSyntax(stringLiteral: source) }
+
     private static func failure(_ error: Algebra.Shape.Failure) -> [DeclSyntax] {
-        [DeclSyntax(stringLiteral: "#error(\(String(reflecting: String(describing: error))))")]
+        [declaration("#error(\(String(reflecting: String(describing: error))))")]
     }
 
     private static func requireType(_ clause: GenericParameterClauseSyntax?) throws(Algebra.Shape.Failure) {
@@ -148,7 +150,7 @@ extension Derivation {
                 throw Algebra.Shape.Failure("@Foldable requires one unconstrained type parameter")
             }
             let names = Names(type: structure.name.text, parameter: parameter.name.text, declaration: structure, avoiding: avoiding)
-            let shape = try shape(of: Recursive(names).rewrite(structure).cast(StructDeclSyntax.self))
+            let shape = try shape(of: structure.with(\.memberBlock, Recursive(names).visit(structure.memberBlock)))
             var checks: [String] = []
             var steps: [String] = []
             for field in shape.properties.fields {
