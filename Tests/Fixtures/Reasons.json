@@ -1,9 +1,0 @@
-[
-  {
-    "place": "Sources/Foldable Macro/Derivation.swift expression unseen",
-    "digest": "c87ac6abce2ffc0d-a1ad371b8dfed8fe",
-    "claim": "safe",
-    "reason": "replacing(_:with:) takes every text. It is handed the text of a type that Spelled found, the name that Names chose for the recursion and the name of the declaration.",
-    "writer": 9993
-  }
-]
